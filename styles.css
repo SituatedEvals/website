@@ -389,8 +389,8 @@ button.pill[disabled]:active { transform: none; }
   color: var(--ink);
   align-self: center;
 }
-/* The deadline is the one fact that decides whether a reader acts this month,
-   so it carries the crimson rule and the weight the others do not. */
+/* The status is the one fact a returning reader needs first: submissions are
+   closed. It carries the crimson rule and the weight the others do not. */
 .fact-deadline { border-bottom-color: var(--crimson); }
 .fact-deadline dd { font-weight: 500; color: var(--crimson); }
 .hero .cta-row { margin-top: 2rem; }
@@ -1004,20 +1004,8 @@ details[open] > .p-bio { animation: unfold 0.25s ease both; }
   letter-spacing: 0.04em;
   color: var(--coral);
 }
-.cd-grid { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
-.cd-unit { display: grid; gap: 0.25rem; }
-.cd-num {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--bone);
-}
-.cd-lab {
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--coral);
-}
+/* Crimson links do not hold up on the ink module; coral does. */
+.dark-body a { color: var(--coral); text-decoration: underline; text-underline-offset: 0.15em; }
 .cta-module .pill { margin-top: 2rem; }
 
 /* ---------- footer ---------- */

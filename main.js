@@ -1,10 +1,9 @@
 /* Progressive enhancement only. The page is complete and readable without
-   this file: the pre-launch CTA is the server-rendered default, every
-   disclosure is a native <details>, and the timeline ships with its state
-   already correct in the markup.
+   this file: every disclosure is a native <details> and the closing module
+   is static now that the competition has ended.
 
-   Handles: the countdown state check, the mobile nav, scroll reveals, and
-   the photo duotone hover. Nothing else. */
+   Handles: the mobile nav, scroll reveals, the photo duotone focus, the data
+   table column highlight, and the decorative texture. Nothing else. */
 (function () {
   "use strict";
 
@@ -12,7 +11,6 @@
   root.classList.add("js");
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var now = new Date();
 
   /* ---------------------------------------------------------- mobile nav */
   var toggle = document.querySelector(".nav-toggle");
@@ -79,111 +77,5 @@
       out += tokens[(i * 7 + (i % 13)) % tokens.length] + " ";
     }
     tex.textContent = out;
-  }
-
-  /* ============================================================ countdown */
-  /* Two states live in the DOM, and the page moves through them in order:
-     before August 18, 2026 the pre-launch state counts down to the launch;
-     from then until November 13 the development-phase state counts down to the
-     deadline; after that the static line stands alone. The pre-launch state is
-     the no-JS default, so the page is correct without this file.
-
-     The handover happens in place. If the launch passes with a tab open, the
-     seconds counter runs out, the pre-launch state is hidden, and the deadline
-     counter starts — no reload, and no page left a day behind.
-
-     Neither counter can render a zero or a negative: when a target is reached
-     its element is put back to the static line it shipped with. */
-  var LAUNCH = new Date("2026-08-18T00:00:00Z");
-  var pre = document.getElementById("cta-pre");
-  var post = document.getElementById("cta-post");
-
-  function pad(n) { return n < 10 ? "0" + n : String(n); }
-
-  function unit(value, label) {
-    return '<span class="cd-unit"><span class="cd-num">' + value +
-           '</span><span class="cd-lab">' + label + "</span></span>";
-  }
-
-  function tick(el, target) {
-    var ms = target - new Date();
-    if (ms <= 0) { return false; }
-    var s = Math.floor(ms / 1000);
-    var d = Math.floor(s / 86400);
-    var h = Math.floor((s % 86400) / 3600);
-    var m = Math.floor((s % 3600) / 60);
-    var sec = s % 60;
-    /* Leading units that have run out are dropped rather than shown as zero:
-       on the final day the counter reads hrs/min/sec, in the final hour
-       min/sec. No unit on the page ever displays a 0 or a negative. */
-    var out = "";
-    if (d > 0) { out += unit(d, d === 1 ? "day" : "days"); }
-    if (d > 0 || h > 0) { out += unit(d > 0 ? pad(h) : h, h === 1 && d === 0 ? "hr" : "hrs"); }
-    if (d > 0 || h > 0 || m > 0) { out += unit(d > 0 || h > 0 ? pad(m) : m, "min"); }
-    out += unit(d > 0 || h > 0 || m > 0 ? pad(sec) : sec, "sec");
-    el.innerHTML = '<span class="cd-grid">' + out + "</span>";
-    return true;
-  }
-
-  function days(el, target) {
-    var ms = target - new Date();
-    if (ms <= 0) { return false; }
-    var d = Math.ceil(ms / 86400000);
-    el.innerHTML = '<span class="cd-grid">' + unit(d, d === 1 ? "day left" : "days left") + "</span>";
-    return true;
-  }
-
-  /* Drives one counter to its target. `render` returns false once the target
-     has passed, at which point the element is restored to the static line it
-     shipped with, the interval stops, and `onEnd` hands over to whatever comes
-     next. Returns false if the target was already in the past. */
-  function countTo(el, render, everyMs, onEnd) {
-    var target = new Date(el.getAttribute("data-target"));
-    var fallback = el.innerHTML;
-    var id = null;
-
-    /* Runs at most one handover: a timer id of 0 is a valid id, and onEnd is
-       dropped once spent, so a late tick cannot start a second counter. */
-    function paint() {
-      if (render(el, target)) { return true; }
-      el.innerHTML = fallback;
-      if (id !== null) { clearInterval(id); id = null; }
-      if (onEnd) {
-        var handover = onEnd;
-        onEnd = null;
-        handover();
-      }
-      return false;
-    }
-
-    if (!paint()) { return false; }
-    id = setInterval(paint, everyMs);
-    return true;
-  }
-
-  function showDevPhase() {
-    pre.hidden = true;
-    post.hidden = false;
-    var section = post.closest("section");
-    if (section) { section.setAttribute("aria-labelledby", "cta-h-post"); }
-    /* A number that changes once a day is not motion, so this one runs whatever
-       the motion preference — rechecked each minute so a tab left open
-       overnight rolls to the lower number rather than sitting on yesterday's. */
-    countTo(document.getElementById("deadline"), days, 60000);
-  }
-
-  if (pre && post) {
-    if (now >= LAUNCH) {
-      showDevPhase();
-    } else if (reduced.matches) {
-      /* A seconds counter is motion, so it is left off and the static line
-         carries the module. The handover still has to happen, though, so the
-         launch instant is watched at a rate nobody perceives as animation. */
-      var watch = setInterval(function () {
-        if (new Date() >= LAUNCH) { clearInterval(watch); showDevPhase(); }
-      }, 60000);
-    } else {
-      countTo(document.getElementById("countdown"), tick, 1000, showDevPhase);
-    }
   }
 })();
