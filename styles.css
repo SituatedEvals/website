@@ -839,6 +839,51 @@ details[open] > .p-bio { animation: unfold 0.25s ease both; }
   color: var(--bone);
   margin-left: 0.5rem;
 }
+/* the winner line: a hairline under the prize's own sentence, then the mono
+   label, the people in bone, and their country of affiliation a step quieter */
+.prize-winner {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--on-dark-line);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--on-dark);
+}
+.prize-winner-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 0.3rem;
+}
+.prize-winner-name {
+  display: block;
+  font-weight: 800;
+  font-size: 1.2em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--bone);
+}
+.prize-winner-country { display: block; margin-top: 0.25rem; font-weight: 400; font-size: 0.9375rem; }
+/* flag emoji: named emoji fonts first, so the glyph is colour where the platform has one */
+.flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; margin-right: 0.15em; }
+.rec-card-dark p.prize-winner-card { margin-top: 1rem; font-size: 0.9375rem; }
+/* accepted posters: authors in bone, country beneath, three columns of plain rows */
+.poster-list {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+.poster-list li {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--on-dark-line);
+  line-height: 1.4;
+}
+.poster-people { display: block; font-weight: 500; color: var(--bone); }
+.poster-country { display: block; margin-top: 0.15rem; font-size: 0.875rem; color: var(--on-dark); }
 .rec-card-amount {
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -1105,6 +1150,7 @@ html.js .wc-panel[data-step="3"] { --i: 2; }
   .wc-panels { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .wc-art { max-width: 13rem; }
   .rec-grid-dark { grid-template-columns: minmax(0, 1fr); }
+  .poster-list { grid-template-columns: minmax(0, 1fr); }
   .team { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .stat { border-right: 0; border-bottom: 1px solid var(--hairline); padding: 1.25rem 0; }
