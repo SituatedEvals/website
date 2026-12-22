@@ -911,6 +911,56 @@ details[open] > .p-bio { animation: unfold 0.25s ease both; }
   color: var(--bone);
 }
 
+.session-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  margin-top: 1.5rem;
+}
+.session-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
+}
+.session-photos a:hover, .session-photos a:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .session-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+}
+.photo-viewer::backdrop { background: rgba(0, 0, 0, 0.9); }
+.photo-viewer form { text-align: right; padding: 5px 5px 10px; }
+.photo-viewer button {
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 0 1rem;
+  height: 44px;
+  background: var(--bone);
+  color: var(--maroon);
+  font: 500 1rem var(--font);
+  cursor: pointer;
+}
+.photo-viewer button:hover { background: var(--white); }
+.photo-viewer button:focus-visible { outline-color: var(--coral); }
+.photo-viewer img {
+  display: block;
+  max-height: calc(94vh - 60px);
+  max-height: calc(94dvh - 60px);
+  border-radius: var(--r-card);
+}
+
 /* ---------- team ---------- */
 .team {
   margin-top: clamp(2.25rem, 4.5vw, 3.25rem);

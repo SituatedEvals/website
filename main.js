@@ -3,7 +3,7 @@
    is static now that the competition has ended.
 
    Handles: the mobile nav, scroll reveals, the photo duotone focus, the data
-   table column highlight, and the decorative texture. Nothing else. */
+   table column highlight, the photo viewer, and the decorative texture. */
 (function () {
   "use strict";
 
@@ -51,6 +51,25 @@
   Array.prototype.forEach.call(document.querySelectorAll(".band-frame"), function (el) {
     el.setAttribute("tabindex", "0");
   });
+
+  /* -------------------------------------------------------- session photos */
+  var viewer = document.querySelector(".photo-viewer");
+  if (viewer && viewer.showModal) {
+    var photo = viewer.querySelector("img");
+    document.querySelectorAll(".session-photos a").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photo.alt = link.querySelector("img").alt;
+        photo.src = link.href;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener("click", function (event) {
+      if (event.target === viewer) viewer.close();
+    });
+  }
 
   /* ------------------------------------------------ data table: read a column */
   var table = document.getElementById("instrument-table");
